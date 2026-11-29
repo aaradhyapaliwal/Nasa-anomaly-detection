@@ -40,7 +40,7 @@ The repository is organized as follows:
 │   ├─ lstm_autoencoder.pth
 │   └─ threshold.npy
 │
-├─ data/processed/
+├─ data/processed/     //in git ignore as they are big files 
 │   ├─ X_train.npy
 │   └─ X_test.npy
 │
