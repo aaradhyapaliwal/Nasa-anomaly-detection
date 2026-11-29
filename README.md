@@ -11,7 +11,7 @@ The project is beginner‑friendly, runs on a laptop CPU, and is ready to showca
 
 ## 📂 Project Structure
 
-'''nasa-anomaly-detection/
+```nasa-anomaly-detection/
 │
 ├─ .gitignore
 ├─ .gitattributes
