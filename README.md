@@ -13,33 +13,32 @@ The project is beginner‑friendly, runs on a laptop CPU, and is ready to showca
 
 nasa-anomaly-detection/
 │
-├─ .gitignore                # files/folders ignored by Git
-├─ .gitattributes            # LFS tracking for large .npy files
-├─ README.md                 # ← you are reading it
-├─ requirements.txt          # Python dependencies
-├─ .gitignore                # (already in repo)
+├─ .gitignore
+├─ .gitattributes
+├─ README.md
+├─ requirements.txt
 │
 ├─ data/
 │   └─ raw/
-│       └─ telemetry/        # synthetic telemetry CSVs (not tracked)
+│       └─ telemetry/
 │
 ├─ models/
-│   ├─ lstm_autoencoder.pth  # trained LSTM weights (≈ 1 MB)
-│   └─ threshold.npy         # anomaly threshold (≈ 100 KB)
+│   ├─ lstm_autoencoder.pth
+│   └─ threshold.npy
 │
-├─ data/processed/           # NOT tracked – generated on‑the‑fly
+├─ data/processed/
 │   ├─ X_train.npy
 │   └─ X_test.npy
 │
 ├─ src/
-│   ├─ demo.py               # CLI entry point (demo script)
-│   ├─ generate_data.py      # creates synthetic telemetry from CSV
-│   ├─ preprocess.py         # normalizes data & creates sliding windows
-│   ├─ train_model.py        # trains the LSTM Autoencoder
-│   ├─ visualize.py          # optional plotting utilities
-│   └─ check_data.py         # helper for data validation
+│   ├─ demo.py
+│   ├─ generate_data.py
+│   ├─ preprocess.py
+│   ├─ train_model.py
+│   ├─ visualize.py
+│   └─ check_data.py
 │
-└─ .gitignore                # prevents large files from being committed
+└─ .gitignore
 
 ---
 
