@@ -3,15 +3,11 @@
 A lightweight, end‑to‑end machine‑learning pipeline that detects anomalies in spacecraft telemetry using an **LSTM Autoencoder**.
 The project is beginner‑friendly, runs on a laptop CPU, and is ready to showcase on a résumé.
 
----
-
 ## 📌 Overview
 
 - **Goal** – Detect anomalous time‑series windows in spacecraft telemetry (e.g., telemetry from P‑1, S‑1, E‑1, …).
 - **Approach** – Train an LSTM Autoencoder on “normal” data, then flag any window whose reconstruction error exceeds a learned threshold.
 - **Why it’s résumé‑ready** – End‑to‑end ML pipeline (data generation → model training → inference) with a simple command‑line demo, plus a clean GitHub repo ready for recruiters.
-
----
 
 ## 📂 Project Structure
 
@@ -45,8 +41,6 @@ nasa-anomaly-detection/
 │
 └─ .gitignore                # prevents large files from being committed
 
----
-
 ## 🚀 Getting Started
 
 ### 1️⃣ Clone the repository
@@ -64,49 +58,38 @@ python -m venv .venv               # create venv
 3️⃣ Install Python dependencies
 
 pip install -r requirements.txt
-
 Note: The requirements.txt contains torch, numpy, pandas, pandas, scikit-learn, and matplotlib.
 
 4️⃣ (Optional) Train the model yourself
 
 If you want to retrain or fine‑tune the model:
-
 python src/train_model.py
 
 The trained model (models/lstm_autoencoder.pth) and threshold (models/threshold.npy) are already provided in the repo, so training is optional.
 
----
-
-🛠️ Running the Demo
+🛠️ Running the Demo:
 
 The main entry point is src/demo.py. It reads a CSV file with 25 sensor columns (value_0 … value_24) and prints whether anomalies are detected.
 
 # Example: run on the normal‑ish P‑1 file
 python src/demo.py data/raw/telemetry/P-1.csv
-
 # Verbose mode (shows per‑window counts)
 python src/demo.py data/raw/telemetry/P-1.csv --verbose
 
-Sample output
-
+Sample output:
 Model loaded. Anomaly threshold = 1.0986
 File: data/raw/telemetry/P-1.csv
 Timesteps: 14000, channels: 25
 Windows analysed: 13951
-
 ====================================================
 RESULT: ANOMALY DETECTED — 603 out of 13951 windows flagged (4.3%)
   Threshold = 1.0986
   Peak error = 2.5089
 ====================================================
-
 - 0 flagged windows → ✅ NORMAL (no anomalies)
 - >0 flagged windows → 🚨 ANOMALY DETECTED (shows count, threshold, and peak error)
 
----
-
 📊 Example Results
-
 ┌────────────────────────┬─────────────────┬────────────┬────────────┐
 │          File          │ Flagged Windows │ % of total │ Peak error │
 ├────────────────────────┼─────────────────┼────────────┼────────────┤
@@ -116,26 +99,17 @@ RESULT: ANOMALY DETECTED — 603 out of 13951 windows flagged (4.3%)
 ├────────────────────────┼─────────────────┼────────────┼────────────┤
 │ clean synthetic file   │ 0               │ 0 %        │ 0.20       │
 └────────────────────────┴─────────────────┴────────────┴────────────┘
-
 These numbers show the model’s sensitivity to the “domain‑shift” band (≈ 3300‑4900 timesteps) that appears in the E‑3 data.
-
----
 
 📊 Visualization (optional)
 
 If you want to see the reconstruction error over time:
-
 python src/visualize.py data/raw/telemetry/P-1.csv
-
 The script saves a PNG (results/reconstruction_error.png) that shows:
-
 - Blue line – reconstruction error per window
 - Red line – anomaly threshold (≈ 1.0986)
 - Red spikes – windows flagged as anomalies
-
-You can embed this image in your GitHub README for a quick visual demo.
-
----
+<img width="2100" height="900" alt="reconstruction_error" src="https://github.com/user-attachments/assets/f37646b9-3aac-4cf2-98c3-c8f11a22a7cb" />
 
 🛠️ Technologies & Dependencies
 
@@ -155,8 +129,5 @@ You can embed this image in your GitHub README for a quick visual demo.
 │ Version control   │ Git                          │
 └───────────────────┴──────────────────────────────┘
 
----
-
 📄 License
-
 This project is released under the MIT License – feel free to use, modify, and distribute it in your own projects or résumé portfolio.
