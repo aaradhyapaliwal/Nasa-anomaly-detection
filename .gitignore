@@ -4,10 +4,7 @@ __pycache__/
 *.pth
 *.npy
 *.csv
-data/raw/
-data/processed/
 models/
-results/
 *.ipynb_checkpoints/
 .vscode/
 .idea/
