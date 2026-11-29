@@ -7,7 +7,6 @@ The project is beginner‑friendly, runs on a laptop CPU, and is ready to showca
 
 - **Goal** – Detect anomalous time‑series windows in spacecraft telemetry (e.g., telemetry from P‑1, S‑1, E‑1, …).
 - **Approach** – Train an LSTM Autoencoder on “normal” data, then flag any window whose reconstruction error exceeds a learned threshold.
-- **Why it’s résumé‑ready** – End‑to‑end ML pipeline (data generation → model training → inference) with a simple command‑line demo, plus a clean GitHub repo ready for recruiters.
 
 ## Project Structure Overview
 
