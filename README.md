@@ -41,6 +41,8 @@ nasa-anomaly-detection/
 │
 └─ .gitignore                # prevents large files from being committed
 
+---
+
 ## 🚀 Getting Started
 
 ### 1️⃣ Clone the repository
@@ -67,7 +69,7 @@ python src/train_model.py
 
 The trained model (models/lstm_autoencoder.pth) and threshold (models/threshold.npy) are already provided in the repo, so training is optional.
 
-🛠️ Running the Demo:
+🛠️ Running the Demo
 
 The main entry point is src/demo.py. It reads a CSV file with 25 sensor columns (value_0 … value_24) and prints whether anomalies are detected.
 
@@ -76,20 +78,24 @@ python src/demo.py data/raw/telemetry/P-1.csv
 # Verbose mode (shows per‑window counts)
 python src/demo.py data/raw/telemetry/P-1.csv --verbose
 
-Sample output:
+Sample output
+
 Model loaded. Anomaly threshold = 1.0986
 File: data/raw/telemetry/P-1.csv
 Timesteps: 14000, channels: 25
 Windows analysed: 13951
+
 ====================================================
 RESULT: ANOMALY DETECTED — 603 out of 13951 windows flagged (4.3%)
   Threshold = 1.0986
   Peak error = 2.5089
 ====================================================
+
 - 0 flagged windows → ✅ NORMAL (no anomalies)
 - >0 flagged windows → 🚨 ANOMALY DETECTED (shows count, threshold, and peak error)
 
 📊 Example Results
+
 ┌────────────────────────┬─────────────────┬────────────┬────────────┐
 │          File          │ Flagged Windows │ % of total │ Peak error │
 ├────────────────────────┼─────────────────┼────────────┼────────────┤
@@ -99,17 +105,23 @@ RESULT: ANOMALY DETECTED — 603 out of 13951 windows flagged (4.3%)
 ├────────────────────────┼─────────────────┼────────────┼────────────┤
 │ clean synthetic file   │ 0               │ 0 %        │ 0.20       │
 └────────────────────────┴─────────────────┴────────────┴────────────┘
+
 These numbers show the model’s sensitivity to the “domain‑shift” band (≈ 3300‑4900 timesteps) that appears in the E‑3 data.
 
 📊 Visualization (optional)
 
 If you want to see the reconstruction error over time:
+
 python src/visualize.py data/raw/telemetry/P-1.csv
 The script saves a PNG (results/reconstruction_error.png) that shows:
+
 - Blue line – reconstruction error per window
 - Red line – anomaly threshold (≈ 1.0986)
 - Red spikes – windows flagged as anomalies
-<img width="2100" height="900" alt="reconstruction_error" src="https://github.com/user-attachments/assets/f37646b9-3aac-4cf2-98c3-c8f11a22a7cb" />
+
+![Demo Output 1](results/reconstruction_error.png)
+![Demo Output 2](results/error_histogram.png)
+![Demo Output 3](results/normal_vs_anomalous.png)
 
 🛠️ Technologies & Dependencies
 
@@ -129,5 +141,8 @@ The script saves a PNG (results/reconstruction_error.png) that shows:
 │ Version control   │ Git                          │
 └───────────────────┴──────────────────────────────┘
 
+---
+
 📄 License
+
 This project is released under the MIT License – feel free to use, modify, and distribute it in your own projects or résumé portfolio.
